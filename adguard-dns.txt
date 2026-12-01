@@ -1,0 +1,52 @@
+! Title: wpffl - DNS 차단 (AdGuard)
+! Description: DNS 계층에서 차단할 도메인 목록. 네이티브 앱(카카오톡 등)의 광고 요청은 HTTPS 필터가 아니라 여기서 걸러야 한다.
+! Homepage: https://github.com/makeADragon/wpffl_adguard
+! Version: 2026.12.01.1
+! Expires: 7 days
+!
+! 사용법: AdGuard for Mac → 설정 → DNS 보호 → DNS 필터 → DNS 필터 추가 → URL 구독
+!   (일반 필터/광고 차단 목록에 넣으면 카카오톡 같은 앱 트래픽에는 적용되지 않는다)
+!
+! 형식: 한 줄에 도메인 하나. 하위 도메인도 함께 차단된다.
+!   DNS 계층은 도메인 단위로만 판단하므로 경로($, ##) 기반 규칙은 쓸 수 없다.
+
+! ============================================================
+! 카카오톡 (macOS) 하단 배너 광고
+! ============================================================
+! 카카오톡 mac 26.10.0 실측 (2026.12.01)
+!   하단 배너는 ad-fit-mac SDK(AdFitMac 1.0.5)가 담당한다.
+!   앱 번들에 ad-fit-mac_AdFitMac.bundle 이 포함되어 있고, dsp.name=ADFIT,
+!   bizboard 포맷을 사용한다. 타사 광고 SDK(AdMob/AppLovin/Pangle 등) 흔적은
+!   없어서 AdFit 단일 경로다.
+!
+!   광고 요청 베이스 URL
+!     production : https://serv.ds.kakao.com
+!     sandbox    : https://serv.dev.ds.kakao.com
+!   배너 소재·노출/클릭 이벤트
+!     https://display.ad.daum.net  (BannerWebView 가 로드)
+!
+!   두 호스트 모두 CNAME 이 display-ad-rgt0me85.kgslb.com 이다.
+!   ⚠ kgslb.com / kgns3.com 을 통째로 막으면 t1.daumcdn.net 등 카카오 CDN
+!     이미지까지 깨지므로 반드시 개별 호스트만 차단한다.
+
+! 광고 서빙 API
+serv.ds.kakao.com
+serv.dev.ds.kakao.com
+
+! 배너 소재·노출/클릭 이벤트
+display.ad.daum.net
+adfit.ad.daum.net
+
+! ------------------------------------------------------------
+! 차단하지 않는 것 (앱 바이너리 참조 횟수로 확인, 2026.12.01)
+!   katalk.kakao.com(2)        로그인·메시징. 막으면 카카오톡 자체가 안 된다.
+!   talk-pilsner.kakao.com     메시징
+!   t1.daumcdn.net,
+!   m1.daumcdn.net             이미지 CDN
+!   adfit.kakao.com(0)         카카오톡이 참조하지 않는 카카오 광고 안내 사이트
+!   ads.kakao.com(0)          同上. 광고 안내 웹사이트라 앱과 무관
+! ------------------------------------------------------------
+
+! 참고: 차단에 성공하면 카카오톡은 앱 번들에 내장된 default_bizboard.html
+! 폴백 배너("오늘의 카카오가 궁금하다면 / 카카오 소식 보러가기")를 그린다.
+! 이는 광고가 아니라 카카오 자체 안내 이미지이므로 정상 동작이다.
