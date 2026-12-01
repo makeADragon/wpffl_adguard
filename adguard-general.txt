@@ -1,7 +1,7 @@
 ! Title: wpffl - 일반 사이트 (AdGuard)
 ! Description: 일반 사이트 광고/요소 차단. 스트리밍 사이트 규칙은 adguard-streaming.txt 참고.
 ! Homepage: https://github.com/makeADragon/wpffl_adguard
-! Version: 2026.11.15.1
+! Version: 2026.12.01.1
 ! Expires: 7 days
 
 ! ===== 네이버 =====
@@ -85,6 +85,37 @@ investing.com#$#body { overflow: auto !important; }
 ! ===== tcafe21.com, lamu.club =====
 tcafe21.com###slotv2-popup
 lamu.club###slotv2-popup
+
+! ===== 카카오톡 (macOS) 하단 배너 광고 =====
+! 카카오톡 mac 26.10.0 실측 (2026.12.01)
+!   하단 배너는 ad-fit-mac SDK(AdFitMac 1.0.5)가 담당하며, 번들 리소스로
+!   ad-fit-mac_AdFitMac.bundle 이 포함되어 있다. (dsp.name=ADFIT, bizboard 포맷)
+!   광고 요청 베이스 URL 2개: production=https://serv.ds.kakao.com
+!                              sandbox   =https://serv.dev.ds.kakao.com
+!   소재/이벤트 호스트: https://display.ad.daum.net (BannerWebView 가 로드)
+!
+!   ※ 2026.12.01 로컬 DNS 실측: serv.ds.kakao.com / display.ad.daum.net /
+!     ad.daum.net 계열은 0.0.0.0 으로 차단 중이었다. 그러나 차단이 풀리거나
+!     DNS 필터를 끈 상태(HTTPS 필터링만 사용 등)에서는 그대로 노출되므로
+!     아래 규칙으로 명시 고정한다.
+!
+! 광고 서빙 API (CNAME display-ad-rgt0me85.kgslb.com)
+||serv.ds.kakao.com^
+||serv.dev.ds.kakao.com^
+! 배너 소재·노출/클릭 이벤트 (CNAME display-ad-rgt0me85.kgslb.com)
+||display.ad.daum.net^
+||adfit.ad.daum.net^
+!
+! ⚠ 앱 바이너리 참조 횟수로 확인한 사실 (2026.12.01)
+!   serv.ds.kakao.com(2) / display.ad.daum.net(2) → 실제 사용. 위 규칙으로 충분.
+!   adfit.kakao.com(0) → 카카오톡이 참조하지 않음. 카카오 광고 안내 사이트이므로
+!                      차단 대상에서 제외했다 (앱과 무관).
+!   ads.kakao.com 도 광고 안내 웹사이트라 제외.
+!   타사 광고 SDK(AdMob/AppLovin/Pangle 등) 흔적 없음 → AdFit 단일.
+!
+! ⚠ 카카오 서비스 전반에서 쓰이므로 절대 차단하지 않는다.
+!   katalk.kakao.com(로그인·메시징), talk-pilsner.kakao.com,
+!   t1.daumcdn.net / m1.daumcdn.net(이미지 CDN)
 
 ! ===== 기타 (전역) =====
 ||h2.apiapi199.com/data/banner/*
