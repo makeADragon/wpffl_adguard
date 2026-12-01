@@ -1,7 +1,7 @@
 ! Title: wpffl - DNS 차단 (AdGuard)
 ! Description: DNS 계층에서 차단할 도메인 목록. 네이티브 앱(카카오톡 등)의 광고 요청은 HTTPS 필터가 아니라 여기서 걸러야 한다.
 ! Homepage: https://github.com/makeADragon/wpffl_adguard
-! Version: 2026.12.01.1
+! Version: 2026.12.01.2
 ! Expires: 7 days
 !
 ! 사용법: AdGuard for Mac → 설정 → DNS 보호 → DNS 필터 → DNS 필터 추가 → URL 구독
@@ -36,6 +36,15 @@ serv.dev.ds.kakao.com
 ! 배너 소재·노출/클릭 이벤트
 display.ad.daum.net
 adfit.ad.daum.net
+
+! 광고 추적(트래킹) — 노출/클릭 집계
+!   CNAME: tr.ad-6lpd3a3h.kgslb.com
+!   검증: AdGuard DNS 공용 서버(94.140.14.14)도 이 호스트를 0.0.0.0 으로 막는다.
+!         같은 서버가 katalk.kakao.com / talk-pilsner.kakao.com 은 정상 통과시키므로,
+!         메시징 기능에 영향 없는 추적 전용 호스트로 판단했다. (2026.12.01)
+!   막지 않는 것: aem-kakao-collector.onkakao.net 는 AdGuard DNS 도 차단하지만
+!         카카오 계정/로그 수집 계열이라 여기서는 건드리지 않는다.
+tr.ds.kakao.com
 
 ! ------------------------------------------------------------
 ! 차단하지 않는 것 (앱 바이너리 참조 횟수로 확인, 2026.12.01)
