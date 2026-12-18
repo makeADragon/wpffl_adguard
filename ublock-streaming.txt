@@ -32,12 +32,12 @@ m.youtube.com##ytm-rich-item-renderer:has(ad-slot-renderer)
 ! 댓글 영역 숨김. 데스크톱은 영상 아래 댓글 목록(ytd-comments)과 우측 댓글 패널,
 ! 모바일은 메타데이터의 댓글 진입 캐러셀과 댓글 패널을 제거. (2026.11.20)
 ! 플레이어/Shorts 안 댓글 버튼은 실험 단계 UI라 자주 바뀌므로 넣지 않습니다.
-youtube.com##ytd-comments
-youtube.com##ytd-watch-metadata #comment-teaser
-youtube.com##ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"]
-m.youtube.com##yt-video-metadata-carousel-view-model:has(comments-entry-point-teaser-view-model)
-m.youtube.com##ytm-engagement-panel-section-list-renderer.engagement-panel-comments-section
-m.youtube.com##reel-action-bar-view-model > button-view-model:has(button[aria-label*="댓글"]), reel-action-bar-view-model > button-view-model:has(button[aria-label*="omment"])
+!! youtube.com##ytd-comments
+!! youtube.com##ytd-watch-metadata #comment-teaser
+!! youtube.com##ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"]
+!! m.youtube.com##yt-video-metadata-carousel-view-model:has(comments-entry-point-teaser-view-model)
+!! m.youtube.com##ytm-engagement-panel-section-list-renderer.engagement-panel-comments-section
+!! m.youtube.com##reel-action-bar-view-model > button-view-model:has(button[aria-label*="댓글"]), reel-action-bar-view-model > button-view-model:has(button[aria-label*="omment"])
 !
 ! 모바일 댓글 패널을 숨긴 채로 두면, 패널을 닫을 수 없어 body 가 position:fixed 로
 ! 잠긴다(댓글 진입 카드가 남아 있는 차단기에서는 카드를 탭하면 스크롤이 멈춤).
